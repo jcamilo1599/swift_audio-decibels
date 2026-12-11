@@ -9,69 +9,73 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject private var audioManager = AudioManager()
-    
+
     var body: some View {
         NavigationStack {
-            ScrollView {
-                Text("\(audioManager.decibels, specifier: "%.1f") dB")
-                    .font(.title)
-                    .foregroundStyle(.white)
-                    .padding()
-                    .frame(width: 200)
-                    .cornerRadius(16)
-                
-                Divider()
-                
-                HStack {
-                    Button(action: {
-                        audioManager.startMonitoring()
-                    }) {
-                        VStack {
-                            Image(systemName: "play.circle")
-                                .font(.title)
-                                .foregroundColor(.green)
-                        }
-                    }
-                    
-                    Button(action: {
-                        audioManager.stopMonitoring()
-                    }) {
-                        VStack {
-                            Image(systemName: "stop.circle")
-                                .font(.title)
-                                .foregroundColor(.red)
-                        }
-                    }
-                }
-                .padding()
-                
-                Divider()
-                
-                VStack {
-                    HStack {
-                        Spacer()
-                        Text("AVG")
-                        Text("\(audioManager.avgDecibels, specifier: "%.1f") dB")
-                            .bold()
-                    }
-                    
-                    HStack {
-                        Spacer()
-                        Text("Mínimo")
-                        Text("\(audioManager.minimum ?? 0, specifier: "%.1f") dB")
-                            .bold()
-                    }
-                    
-                    HStack {
-                        Spacer()
-                        Text("Máximo")
-                        Text("\(audioManager.maximum ?? 0, specifier: "%.1f") dB")
-                            .bold()
-                    }
-                }
-                .padding()
-                .navigationTitle("Monitor de Decibelios")
+            TabView {
+                meterPage
+                statsPage
             }
+            .tabViewStyle(.verticalPage)
+            .navigationTitle(Text("Decibels"))
+        }
+    }
+
+    private var level: Double { audioManager.decibels }
+
+    private var meterPage: some View {
+        VStack(spacing: 6) {
+            DecibelGaugeView(decibels: level,
+                             unit: audioManager.weighting == .a ? "dB" : audioManager.weighting.unit,
+                             isActive: audioManager.isMonitoring,
+                             lineWidth: 10,
+                             compact: true)
+            if audioManager.isMonitoring {
+                Text(NoiseLevel.description(for: level))
+                    .font(.caption2)
+                    .foregroundStyle(NoiseLevel.color(for: level))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
+            }
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .bottomBar) {
+                Spacer()
+                Button {
+                    audioManager.toggleMonitoring()
+                } label: {
+                    Image(systemName: audioManager.isMonitoring ? "stop.fill" : "play.fill")
+                }
+                .tint(audioManager.isMonitoring ? .red : .green)
+                .accessibilityLabel(audioManager.isMonitoring ? Text("Stop") : Text("Start"))
+                Spacer()
+            }
+        }
+    }
+
+    private var statsPage: some View {
+        List {
+            row("Min", audioManager.minimum)
+            row("Avg (Leq)", audioManager.minimum == nil ? nil : audioManager.avgDecibels)
+            row("Max", audioManager.maximum)
+            if audioManager.permission == .denied {
+                Text("Allow microphone access in the Settings app on your Apple Watch.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            Button("Reset statistics") { audioManager.resetStatistics() }
+        }
+    }
+
+    private func row(_ title: LocalizedStringKey, _ value: Double?) -> some View {
+        HStack {
+            Text(title)
+            Spacer()
+            Text(value.map { $0.formatted(.number.precision(.fractionLength(1))) + " dB" } ?? "--")
+                .monospacedDigit()
+                .bold()
+                .foregroundStyle(value.map { NoiseLevel.color(for: $0) } ?? .secondary)
         }
     }
 }

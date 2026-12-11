@@ -10,13 +10,13 @@ import SwiftUI
 @main
 struct AudioDecibelsMacApp: App {
     var body: some Scene {
-        WindowGroup {
+        Window("Decibel Meter", id: "main") {
             ContentView()
         }
+        .windowResizability(.contentMinSize)
+        .defaultSize(width: 460, height: 860)
         .commands {
-            CommandGroup(replacing: .appSettings) {
-                EmptyView()
-            }
+            CommandGroup(replacing: .newItem) { }
         }
     }
 }

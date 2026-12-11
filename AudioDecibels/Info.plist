@@ -3,6 +3,6 @@
 <plist version="1.0">
 <dict>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Necesitamos acceso al micrófono para medir los niveles de decibelios en tu entorno.</string>
+	<string>The microphone is used to measure the sound level around you. Audio is only saved if you choose to record.</string>
 </dict>
 </plist>
