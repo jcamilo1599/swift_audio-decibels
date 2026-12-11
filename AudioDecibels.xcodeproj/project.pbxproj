@@ -545,6 +545,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AudioDecibels/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Decibel Meter";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The microphone is used to measure the sound level around you. Audio is only saved if you choose to record.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -582,6 +583,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AudioDecibels/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Decibel Meter";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The microphone is used to measure the sound level around you. Audio is only saved if you choose to record.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -623,6 +625,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AudioDecibelsMac/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Decibel Meter";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Juan Camilo Marín Ochoa";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The microphone is used to measure the sound level around you. Audio is only saved if you choose to record.";
@@ -660,6 +663,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AudioDecibelsMac/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Decibel Meter";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Juan Camilo Marín Ochoa";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The microphone is used to measure the sound level around you. Audio is only saved if you choose to record.";
@@ -692,6 +696,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AudioDecibelsWatch/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Decibels;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The microphone is used to measure the sound level around you. Audio is only saved if you choose to record.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.faacil.AudioDecibels;
@@ -726,6 +731,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AudioDecibelsWatch/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Decibels;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The microphone is used to measure the sound level around you. Audio is only saved if you choose to record.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.faacil.AudioDecibels;
